@@ -2,6 +2,12 @@
   <transition name="toast-slide">
     <div v-if="show" :class="['toast', type]">
 
+      <div class="toast-icon">
+        <span v-if="type === 'success'">✓</span>
+        <span v-else-if="type === 'error'">!</span>
+        <span v-else>i</span>
+      </div>
+
       <div class="toast-content">
         <span class="toast-title">{{ title }}</span>
         <p class="toast-message">{{ message }}</p>
@@ -10,6 +16,11 @@
       <button class="toast-close" @click="close">
         x
       </button>
+
+      <div
+        class="toast-progress"
+        :style="{ animationDuration: duration + 'ms' }"
+      />
 
     </div>
   </transition>
