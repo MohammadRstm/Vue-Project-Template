@@ -10,7 +10,7 @@ const password = ref('');
 const router = useRouter();
 const toast = useToast();
 
-const login = async () => {
+const login = async () => {   
     const resp = await api.post(`/auth/login`, {
         email: email.value,
         password: password.value
@@ -19,17 +19,14 @@ const login = async () => {
     localStorage.setItem('token', resp.data.data.token);
 
     toast.triggerToast(
-        'Success',// title
-        'Logged in successfully',// message
-        'success'// type
+        'Success',
+        'Logged in successfully',
+        'success'
     );
 
-    setTimeout(()=>{
-        // wait beofre heading to landing for toast
-    } , 2000);
-
-    router.replace("/landing");
-    
+    setTimeout(() => {
+        router.replace("/landing");
+    }, 2000);
 }
 </script>
 

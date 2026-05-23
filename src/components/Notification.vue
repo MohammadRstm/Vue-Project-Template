@@ -1,13 +1,13 @@
 <template>
   <transition name="toast-slide">
-    <div v-if="visible" :class="['toast', type]">
-      
+    <div v-if="show" :class="['toast', type]">
+
       <div class="toast-content">
         <span class="toast-title">{{ title }}</span>
         <p class="toast-message">{{ message }}</p>
       </div>
 
-      <button class="toast-close" @click="closeToast">
+      <button class="toast-close" @click="close">
         x
       </button>
 
@@ -16,25 +16,13 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
+import { watch } from 'vue';
 
 const props = defineProps({
-  show: {
-    type: Boolean,
-    default: false
-  },
-  type: {
-    type: String,
-    default: 'info' // success | error | info
-  },
-  title: {
-    type: String,
-    default: 'Notification'
-  },
-  message: {
-    type: String,
-    default: ''
-  },
+  show: Boolean,
+  type: String,
+  title: String,
+  message: String,
   duration: {
     type: Number,
     default: 2000
@@ -43,28 +31,27 @@ const props = defineProps({
 
 const emit = defineEmits(['update:show']);
 
-const visible = ref(false);
+let timer = null;
 
 watch(
   () => props.show,
-  (newVal) => {
-    if (newVal) {
-      visible.value = true;
+  (val) => {
 
-      setTimeout(() => {
-        closeToast();
+    if (val) {
+
+      clearTimeout(timer);
+
+      timer = setTimeout(() => {
+        emit('update:show', false);
       }, props.duration);
     }
   }
 );
 
-const closeToast = () => {
-  visible.value = false;
-
-  setTimeout(() => {
-    emit('update:show', false);
-  }, 300);
+const close = () => {
+  clearTimeout(timer);
+  emit('update:show', false);
 };
 </script>
 
-<style src="../styles/notification.css"></style>
+<style scoped src="../styles/notification.css"></style>

@@ -4,16 +4,17 @@ import { useToast } from '@/composables/useToast';
 const toast = useToast();
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL,
+    baseURL: import.meta.env.VITE_BASE_URL,
 });
 
 api.interceptors.response.use(
     (response) => response,
     (error) => {
 
-        const message =
-            error?.response?.data?.message ||
-            'Unexpected error';
+    const message =
+        error?.response?.data?.errors
+        ? Object.values(error.response.data.errors as Record<string, string[]>)[0]?.[0]
+        : error?.response?.data?.message || 'Unexpected error';
 
         toast.triggerToast(
             'Error',
